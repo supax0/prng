@@ -1,0 +1,14 @@
+[package]
+name = "prng"
+version = "0.1.2"
+description = "A seeded pseudo-random number generator"
+license = "MIT"
+repository = "https://github.com/supax0/prng"
+
+[package.names]
+ar = "مولد_عشوائي"
+
+[dependencies]
+
+[lib]
+path = "src/prng.sn"

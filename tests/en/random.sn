@@ -1,0 +1,32 @@
+// اختبار: تفاضلي
+// أهداف: arm64-darwin,x86_64-linux
+// خروج: 42
+// تفاضلي: نعم
+// نظير: tests/ar/random.sn
+import prng;
+import std.random.distribution;
+import std.ops.range;
+
+def main(): int {
+    let generator: mutable prng = new_prng(1);
+    let first: uint = prng_next(&mutable generator);
+    let second: uint = prng_next(&mutable generator);
+    if (first != 48271) { return 1; };
+    if (second != 182605794) { return 2; };
+    match prng_below(&mutable generator, 10) with
+    | option.none -> { return 3; }
+    | option.some(value) -> {
+        if (value >= 10) { return 4; };
+    };
+    // std's distributions draw from it, the same for the same seed.
+    let faces: range_inclusive<int> = 1..=6;
+    let first_rolls: mutable prng = new_prng(9);
+    let second_rolls: mutable prng = new_prng(9);
+    let i: mutable int = 0;
+    while (i < 50) {
+        let roll: int = faces.sample(&mutable first_rolls);
+        if (roll < 1 || roll > 6 || roll != faces.sample(&mutable second_rolls)) { return 5; };
+        i := i + 1;
+    }
+    return 42;
+}
