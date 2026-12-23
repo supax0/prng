@@ -1,0 +1,43 @@
+// The generator is minstd_rand of the C++ standard, whose 10000th value from
+// the seed 1 is given in [rand.predef].
+import std.debug.assert;
+import prng;
+
+@@test
+def the_ten_thousandth_value(): unit {
+    let generator: mutable prng = new_prng(1);
+    for _ in 1..10000 { prng_next(&mutable generator); };
+    assert(prng_next(&mutable generator) == 399268537);
+}
+
+@@test
+def ranges_stay_inside(): unit {
+    let generator: mutable prng = new_prng(7);
+    let seen: mutable vector bool = [false, false, false, false, false];
+    for _ in 0..500 {
+        match prng_range(&mutable generator, 10, 15) with
+        | option.none -> { assert(false); }
+        | option.some(value) -> { assert(value >= 10 && value < 15); seen[value - 10] := true; };
+    };
+    for i in 0..5 { assert(seen[i as uint]); };
+    match prng_range(&mutable generator, 3, 4) with | option.some(value) -> { assert(value == 3); } | option.none -> { assert(false); };
+    match prng_range(&mutable generator, 4, 4) with | option.some(_) -> { assert(false); } | option.none -> { };
+    match prng_range(&mutable generator, 5, 4) with | option.some(_) -> { assert(false); } | option.none -> { };
+    match prng_range(&mutable generator, 18446744073709551614, 18446744073709551615) with | option.some(value) -> { assert(value == 18446744073709551614); } | option.none -> { assert(false); };
+    match prng_below(&mutable generator, 0) with | option.some(_) -> { assert(false); } | option.none -> { };
+}
+
+@@test
+def bits_and_bytes_take_all_values(): unit {
+    let generator: mutable prng = new_prng(3);
+    let truths: mutable int = 0;
+    let bytes: mutable vector bool = [];
+    for _ in 0..256 { append(bytes, false); };
+    for _ in 0..8000 {
+        if (prng_bool(&mutable generator)) { truths := truths + 1; };
+        bytes[prng_byte(&mutable generator) as uint] := true;
+    };
+    // Within 5 standard deviations of the half.
+    assert(truths > 3776 && truths < 4224);
+    for i in 0..256 { assert(bytes[i as uint]); };
+}

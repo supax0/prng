@@ -1,23 +1,29 @@
-// اختبار: تفاضلي
-// أهداف: arm64-darwin,x86_64-linux
-// خروج: 42
-// تفاضلي: نعم
-// نظير: tests/ar/random.sn
+import std.debug.assert;
 import prng;
 import std.random.distribution;
 import std.ops.range;
 
-def main(): int {
+@@test
+def the_minimal_standard_sequence(): unit {
     let generator: mutable prng = new_prng(1);
     let first: uint = prng_next(&mutable generator);
     let second: uint = prng_next(&mutable generator);
-    if (first != 48271) { return 1; };
-    if (second != 182605794) { return 2; };
+    assert(first == 48271);
+    assert(second == 182605794);
+}
+
+@@test
+def values_below_a_bound(): unit {
+    let generator: mutable prng = new_prng(1);
     match prng_below(&mutable generator, 10) with
-    | option.none -> { return 3; }
+    | option.none -> { assert(false); }
     | option.some(value) -> {
-        if (value >= 10) { return 4; };
+        assert(value < 10);
     };
+}
+
+@@test
+def distributions_repeat_for_a_seed(): unit {
     // std's distributions draw from it, the same for the same seed.
     let faces: range_inclusive<int> = 1..=6;
     let first_rolls: mutable prng = new_prng(9);
@@ -25,8 +31,9 @@ def main(): int {
     let i: mutable int = 0;
     while (i < 50) {
         let roll: int = faces.sample(&mutable first_rolls);
-        if (roll < 1 || roll > 6 || roll != faces.sample(&mutable second_rolls)) { return 5; };
+        assert(roll >= 1);
+        assert(roll <= 6);
+        assert(roll == faces.sample(&mutable second_rolls));
         i := i + 1;
     }
-    return 42;
 }

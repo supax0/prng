@@ -1,11 +1,10 @@
-// Seeded pseudorandom sample: random_bytes.
+// Seeded pseudorandom sample: pseudo_random_int.
 import std.io.println;
 import std.text.number;
 import prng;
 
-
 def main(): int {
-    let generator: mutable prng = new_prng(2032);
+    let generator: mutable prng = new_prng(2026);
     match prng_range(&mutable generator, 1, 7) with
     | option.some(n) -> { println(uint_to_text(n)); }
     | option.none -> { return 1; };
