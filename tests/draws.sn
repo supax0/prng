@@ -1,6 +1,6 @@
 // The generator is minstd_rand of the C++ standard, whose 10000th value from
 // the seed 1 is given in [rand.predef].
-import std.debug.assert;
+import std.panicking;
 import prng;
 
 @@test

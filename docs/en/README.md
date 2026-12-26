@@ -35,7 +35,7 @@ supax add prng
 
 ## Notes
 
-- The numbers are predictable. For keys, tokens and passwords, use the standard library's `std.random.system`.
+- The numbers are predictable. For keys, tokens and passwords, use the standard library's `std.random`.
 
 ## License
 

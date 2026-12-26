@@ -1,6 +1,6 @@
 // Seeded pseudorandom sample: seeded_shuffle.
-import std.io.println;
-import std.text.number;
+import std.io.stdio.println;
+import std.string.number;
 import prng;
 
 def main(): int {

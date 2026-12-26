@@ -1,6 +1,6 @@
-import std.debug.assert;
+import std.panicking;
 import prng;
-import std.random.distribution;
+import std.random;
 import std.ops.range;
 
 @@test

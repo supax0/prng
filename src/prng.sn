@@ -1,8 +1,8 @@
 // A seeded generator (Park-Miller): the same seed gives the same numbers, on
 // every target. It is not for secrets. It is also a source of random bytes for
-// std's distributions (std.random.distribution): `(1..=6).sample(&mutable
-// generator)`; numbers from the operating system are std.random.system's.
-استورد المكتبة.عشوائية.توزيع;
+// std's distributions (std.random): `(1..=6).sample(&mutable
+// generator)`; numbers from the operating system are std.random's.
+استورد المكتبة.عشوائية;
 
 عام بنية مولد_عشوائي {
     الحالة: طبيعي

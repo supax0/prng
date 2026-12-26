@@ -1,9 +1,9 @@
 // A seeded pseudo-random generator: the same seed gives the same sequence.
-import std.io.println;
-import std.text.number;
-import std.text.transform;
+import std.io.stdio.println;
+import std.string.number;
+import std.slice.join;
 import prng;
-import std.text.compare;
+import std.str.traits;
 
 def roll_dice(seed: uint, count: uint): string {
     let generator: mutable prng = new_prng(seed);
