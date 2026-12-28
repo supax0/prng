@@ -1,5 +1,3 @@
-// The generator is minstd_rand of the C++ standard, whose 10000th value from
-// the seed 1 is given in [rand.predef].
 import std.panicking;
 import prng;
 
@@ -7,7 +5,7 @@ import prng;
 def the_ten_thousandth_value(): unit {
     let generator: mutable prng = new_prng(1);
     for _ in 1..10000 { prng_next(&mutable generator); };
-    assert(prng_next(&mutable generator) == 399268537);
+    assert(prng_next(&mutable generator) == 14284593984176909131);
 }
 
 @@test
@@ -40,4 +38,31 @@ def bits_and_bytes_take_all_values(): unit {
     // Within 5 standard deviations of the half.
     assert(truths > 3776 && truths < 4224);
     for i in 0..256 { assert(bytes[i as uint]); };
+}
+
+@@test
+def every_bit_is_random(): unit {
+    let generator: mutable prng = new_prng(5);
+    let ones: mutable vector int = [];
+    for _ in 0..64 { append(ones, 0); };
+    for _ in 0..4000 {
+        let value: uint = prng_next(&mutable generator);
+        for i in 0..64 { if (((value >> (i as uint)) & 1) == 1) { ones[i as uint] := ones[i as uint] + 1; }; };
+    };
+    // Within 5 standard deviations of the half.
+    for i in 0..64 { assert(ones[i as uint] > 1842 && ones[i as uint] < 2158); };
+}
+
+@@test
+def large_bounds_are_fair(): unit {
+    // A remainder of the draw would give the lower third twice as often.
+    let generator: mutable prng = new_prng(11);
+    let bound: uint = 13835058055282163712;
+    let low: mutable int = 0;
+    for _ in 0..9000 {
+        match prng_below(&mutable generator, bound) with
+        | option.some(value) -> { assert(value < bound); if (value < bound / 3) { low := low + 1; }; }
+        | option.none -> { assert(false); };
+    };
+    assert(low > 2776 && low < 3224);
 }

@@ -4,12 +4,22 @@ import std.random;
 import std.ops.range;
 
 @@test
-def the_minimal_standard_sequence(): unit {
-    let generator: mutable prng = new_prng(1);
-    let first: uint = prng_next(&mutable generator);
-    let second: uint = prng_next(&mutable generator);
-    assert(first == 48271);
-    assert(second == 182605794);
+def the_reference_sequence(): unit {
+    // The first numbers from the seed 0 of the authors' own code.
+    let expected: vector uint = [
+        5987356902031041503,
+        7051070477665621255,
+        6633766593972829180,
+        211316841551650330,
+        9136120204379184874,
+        379361710973160858,
+        15813423377499357806,
+        15596884590815070553,
+        5439680534584881407,
+        1369371744833522710
+    ];
+    let generator: mutable prng = new_prng(0);
+    for i in 0..length(expected) { assert(prng_next(&mutable generator) == expected[i as uint]); };
 }
 
 @@test
